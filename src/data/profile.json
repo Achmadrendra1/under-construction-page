@@ -1,0 +1,65 @@
+{
+  "demo": false,
+  "firstName": "Achmad",
+  "nickname": "Rendra",
+  "lastName": "Artama",
+  "intro": "Fullstack Node.js developer di Tangerang Selatan. Saya membangun website dan API, dari tampilan yang rapi sampai backend dan database di belakangnya.",
+  "availability": "Terbuka untuk proyek website",
+  "contact": {
+    "whatsapp": "6283876512105",
+    "email": "halo@ren-project.my.id",
+    "github": "https://github.com/Achmadrendra1",
+    "linkedin": "",
+    "cv": ""
+  },
+  "experience": [
+    {
+      "period": "Des 2024 – kini",
+      "title": "Fullstack Node.js Developer",
+      "place": "PT Astra Graphia Information Technology (AGIT), Jakarta",
+      "summary": "Mengembangkan microservices backend untuk proyek PT Astra International Tbk dengan NestJS, PostgreSQL, Redis, dan Kafka."
+    },
+    {
+      "period": "Mar 2024 – kini",
+      "title": "Fullstack Web Developer (Freelance)",
+      "place": "Kementerian Pekerjaan Umum, Ditjen Cipta Karya",
+      "summary": "Mengembangkan aplikasi web dari frontend dan backend sampai konfigurasi server, dengan React, NestJS, dan Laravel."
+    },
+    {
+      "period": "Jun 2023 – Des 2024",
+      "title": "Fullstack Node.js Developer",
+      "place": "PT Code Development Indonesia, Jakarta",
+      "summary": "Membangun CMS dan aplikasi backend untuk proyek PT Astra International Tbk, termasuk migrasi dari Koa.js ke NestJS."
+    },
+    {
+      "period": "Feb – Nov 2023",
+      "title": "Frontend Developer (Freelance)",
+      "place": "Pushy Code, Jakarta",
+      "summary": "Membangun website company profile Tupan Code dan aplikasi web Learntera Education."
+    },
+    {
+      "period": "2018 – 2022",
+      "title": "S1 Sistem Informasi",
+      "place": "Universitas Mercu Buana, Jakarta",
+      "summary": "Lulus dengan IPK 3,64 dari 4,00."
+    }
+  ],
+  "skills": [
+    {
+      "area": "Frontend",
+      "tools": "React, Next.js, TypeScript, Tailwind CSS"
+    },
+    {
+      "area": "Backend",
+      "tools": "NestJS, Koa.js, Laravel, GraphQL, REST API"
+    },
+    {
+      "area": "Database",
+      "tools": "PostgreSQL, MySQL, SQL Server, Redis"
+    },
+    {
+      "area": "Infrastruktur",
+      "tools": "Kafka, BullMQ, Apache2, PM2"
+    }
+  ]
+}

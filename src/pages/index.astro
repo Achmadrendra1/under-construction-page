@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import potret from '../assets/potret.png';
+import profile from '../data/profile.json';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const main = projects.filter((p) => !p.data.small);
+const small = projects.filter((p) => p.data.small);
+const { firstName, nickname, lastName, intro, availability, contact, experience, skills } = profile;
+---
+
+<Base title={`Ren Project | ${firstName} ${nickname} ${lastName}, fullstack developer`} description={intro}>
+  <section class="wrap hero">
+    <div class="intro">
+      <h1 aria-label={`${firstName} ${nickname} ${lastName}`}>
+        <span aria-hidden="true">{firstName}</span>
+        <b aria-hidden="true">{[...nickname].map((letter) => <i>{letter}</i>)}</b>
+        <span aria-hidden="true">{lastName}</span>
+      </h1>
+      <p class="lead">{intro}</p>
+      <div class="row">
+        <a class="btn" href="#kontak">Bahas proyek</a>
+        {contact.cv ? <a class="btn line" href={contact.cv} download>Unduh CV</a> : <a class="btn line" href="#proyek">Lihat proyek</a>}
+      </div>
+      <p class="muted">{availability}</p>
+    </div>
+    <img class="portrait" src={potret.src} width={potret.width} height={potret.height} alt={`Potret ${nickname} berkacamata dalam gaya titik piksel`} fetchpriority="high" />
+  </section>
+
+  <section class="wrap" id="proyek">
+    <h2>Proyek</h2>
+    <div class="projects-box">
+      <div class="projects">
+        {main.map(({ id, data }, i) => (
+          <a class:list={['project', { on: i === 0 }]} href={`/proyek/${id}/`}>
+            <strong>{data.title}<small>{data.year}</small></strong>
+            <span class="more"><span><span class="sum">{data.summary}</span><em>Baca detail proyek</em></span></span>
+            <span class="shot" style={`background:${data.color}`}>
+              {data.desktop
+                ? <Image src={data.desktop} alt="" widths={[640, 960, 1600]} sizes="(max-width: 860px) 90vw, 660px" loading="lazy" />
+                : <span class="cover" aria-hidden="true"><b>{data.title}</b>{data.stack.join(', ')}</span>}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {small.length > 0 && (
+    <section class="wrap minor">
+      <h2>Proyek kecil</h2>
+      <div class="small-grid">
+        {small.map(({ id, data }) => (
+          <a href={`/proyek/${id}/`}>
+            <strong>{data.title}<small>{data.year}</small></strong>
+            <span class="muted">{data.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap" id="pengalaman">
+    <h2>Pengalaman</h2>
+    {experience.map((e) => (
+      <div class="job">
+        <span class="muted">{e.period}</span>
+        <h3>{e.title}<span class="muted">{e.place}</span></h3>
+        <p class="muted">{e.summary}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap">
+    <h2>Keahlian</h2>
+    <dl>{skills.map((s) => <div><dt class="muted">{s.area}</dt><dd>{s.tools}</dd></div>)}</dl>
+  </section>
+</Base>
+
+<script>
+  // Daftar proyek: baris yang disorot atau difokuskan menampilkan gambarnya.
+  const rows = document.querySelectorAll<HTMLElement>('.project');
+  const show = (row: HTMLElement) => rows.forEach((r) => r.classList.toggle('on', r === row));
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => {
+      // Gambar berada di dalam baris aktif, jadi menyentuhnya tidak mengganti pilihan.
+      if (e.pointerType === 'mouse') show(row);
+    });
+    row.addEventListener('focus', () => show(row));
+  });
+
+  // Huruf nama panggilan menipis saat kursor mendekat.
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const letters = hero.querySelectorAll<HTMLElement>('h1 i');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  hero.addEventListener('pointermove', (e) => {
+    if (calm.matches || e.pointerType !== 'mouse') return;
+    letters.forEach((l) => {
+      const r = l.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2);
+      l.style.fontWeight = String(Math.round(650 - Math.max(0, 1 - d / 240) * 480));
+    });
+  });
+  hero.addEventListener('pointerleave', () => letters.forEach((l) => (l.style.fontWeight = '')));
+</script>

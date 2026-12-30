@@ -1,0 +1,61 @@
+---
+import { Font } from 'astro:assets';
+import Logo from '../assets/logo.svg';
+import profile from '../data/profile.json';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const { whatsapp, email, github, linkedin } = profile.contact;
+const links = [
+  whatsapp && { label: 'Chat WhatsApp', href: `https://wa.me/${whatsapp}` },
+  email && { label: email, href: `mailto:${email}` },
+  github && { label: 'GitHub', href: github },
+  linkedin && { label: 'LinkedIn', href: linkedin },
+].filter((l) => !!l);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#121314" />
+    {profile.demo && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body>
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <header class="nav">
+      <nav class="wrap" aria-label="Utama">
+        <a class="logo" href="/" aria-label="Ren Project, beranda"><Logo width={116} height={18} /></a>
+        <a class="wide" href="/#proyek">Proyek</a>
+        <a class="wide" href="/#pengalaman">Pengalaman</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+    <main id="isi"><slot /></main>
+    <footer id="kontak">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Punya proyek website?</h2>
+          <div class="row">
+            {links.map((l, i) => <a class:list={['btn', { line: i > 0 }]} href={l.href}>{l.label}</a>)}
+          </div>
+        </div>
+        <p class="muted small">
+          © {new Date().getFullYear()} Ren Project.
+          {profile.demo && ' Proyek, angka, dan pengalaman di halaman ini masih data contoh.'}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
